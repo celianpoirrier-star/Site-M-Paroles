@@ -1,13 +1,28 @@
 ---
+import PhotoShape from './PhotoShape.astro';
+import chat from '../assets/calin-chat.jpg';
 import { quandConsulter } from '../data/content';
 ---
 
 <section class="section section--sand" aria-labelledby="quand-title">
   <div class="container">
-    <header class="quand__head reveal">
-      <p class="eyebrow">{quandConsulter.eyebrow}</p>
-      <h2 id="quand-title">{quandConsulter.title}</h2>
-    </header>
+    <div class="quand__top">
+      <header class="quand__head reveal">
+        <p class="eyebrow">{quandConsulter.eyebrow}</p>
+        <h2 id="quand-title">{quandConsulter.title}</h2>
+      </header>
+      <div class="quand__photo reveal">
+        <PhotoShape
+          src={chat}
+          alt="Une jeune femme, les yeux fermés, pose un baiser sur la tête d'un chat blotti contre elle"
+          shape="blob"
+          ratio="1 / 1"
+          position="60% 55%"
+          sizes="(max-width: 860px) 14rem, 18rem"
+          widths={[280, 420, 576, 720]}
+        />
+      </div>
+    </div>
 
     <ul class="quand__list">
       {
@@ -41,8 +56,19 @@ import { quandConsulter } from '../data/content';
 </section>
 
 <style>
+  .quand__top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+
   .quand__head {
     max-width: 44rem;
+  }
+
+  .quand__photo {
+    width: 18rem;
   }
 
   .quand__list {
@@ -113,6 +139,17 @@ import { quandConsulter } from '../data/content';
   @media (max-width: 900px) {
     .quand__list {
       grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .quand__top {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .quand__photo {
+      width: 14rem;
     }
   }
 

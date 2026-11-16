@@ -1,4 +1,7 @@
 ---
+import PhotoShape from './PhotoShape.astro';
+import Leaf from './Leaf.astro';
+import lama from '../assets/lien-lama.jpg';
 import { communication } from '../data/content';
 ---
 
@@ -11,6 +14,18 @@ import { communication } from '../data/content';
     <div class="ca__intro reveal">
       <p class="eyebrow">{communication.eyebrow}</p>
       <h2 id="ca-title">{communication.title}</h2>
+      <div class="ca__photo">
+        <PhotoShape
+          src={lama}
+          alt="Une jeune femme, les yeux fermés, nez contre le museau d'un lama qui vient à sa rencontre"
+          shape="arch"
+          ratio="4 / 5"
+          position="50% 45%"
+          tint="soft"
+          sizes="(max-width: 860px) 16rem, 21rem"
+        />
+        <Leaf class="ca__leaf" />
+      </div>
     </div>
     <div class="ca__text reveal">
       {communication.paragraphs.map((p) => <p>{p}</p>)}
@@ -30,6 +45,23 @@ import { communication } from '../data/content';
 
   .ca__intro {
     grid-row: span 2;
+  }
+
+  .ca__photo {
+    position: relative;
+    max-width: 21rem;
+    margin-top: 2rem;
+    margin-right: 0.8rem;
+  }
+
+  .ca__leaf {
+    position: absolute;
+    width: 4.5rem;
+    top: -1rem;
+    right: -1.5rem;
+    color: var(--forest);
+    opacity: 0.55;
+    transform: rotate(25deg);
   }
 
   .ca__text p:first-child::first-letter {
@@ -77,6 +109,12 @@ import { communication } from '../data/content';
 
     .ca__intro {
       grid-row: auto;
+    }
+
+    .ca__photo {
+      max-width: 16rem;
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem;
     }
   }
 </style>

@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** arch : arche comme le portrait de « Qui suis-je ». blob : forme organique comme la photo de l'éléphant. */
+  shape?: 'arch' | 'blob';
+  ratio?: string;
+  position?: string;
+  /** Voile chaud paille/ocre, pour fondre une photo noir et blanc dans la palette. */
+  tint?: 'none' | 'soft' | 'strong';
+  sizes: string;
+  widths?: number[];
+}
+
+const {
+  src,
+  alt,
+  shape = 'arch',
+  ratio = '4 / 5',
+  position = '50% 50%',
+  tint = 'none',
+  sizes,
+  widths = [320, 480, 640, 800],
+} = Astro.props;
+---
+
+<div
+  class:list={['photo', `photo--${shape}`, `photo--tint-${tint}`]}
+  style={`--photo-ratio:${ratio};--photo-pos:${position}`}
+>
+  <div class="photo__clip">
+    <Image src={src} alt={alt} widths={widths} sizes={sizes} class="photo__img" />
+  </div>
+</div>
+
+<style>
+  .photo {
+    position: relative;
+  }
+
+  .photo__clip {
+    position: relative;
+    aspect-ratio: var(--photo-ratio);
+    overflow: hidden;
+    background: var(--mint);
+    box-shadow: var(--shadow);
+  }
+
+  .photo__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--photo-pos);
+  }
+
+  /* Arche */
+  .photo--arch .photo__clip,
+  .photo--arch::before {
+    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+  }
+
+  .photo--arch::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translate(0.8rem, 0.8rem);
+    border: 1.5px solid var(--ochre);
+    opacity: 0.7;
+  }
+
+  /* Forme organique */
+  .photo--blob .photo__clip {
+    border-radius: 58% 42% 46% 54% / 52% 44% 56% 48%;
+    box-shadow: 0 0 0 2px var(--ochre), 0 24px 40px -20px rgb(0 0 0 / 0.35);
+  }
+
+  /* Voile chaud */
+  .photo__clip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--straw), var(--ochre));
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .photo--tint-soft .photo__clip::after {
+    opacity: 0.35;
+  }
+
+  .photo--tint-strong .photo__clip::after {
+    opacity: 0.55;
+  }
+</style>

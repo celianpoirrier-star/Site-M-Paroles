@@ -1,4 +1,6 @@
 ---
+import PhotoShape from './PhotoShape.astro';
+import patte from '../assets/main-patte.jpg';
 import { deroulement } from '../data/content';
 ---
 
@@ -8,6 +10,18 @@ import { deroulement } from '../data/content';
       <p class="eyebrow">{deroulement.eyebrow}</p>
       <h2 id="deroulement-title">{deroulement.title}</h2>
       <a href="/reserver" class="btn btn--primary">Réserver une séance</a>
+      <div class="der__photo">
+        <PhotoShape
+          src={patte}
+          alt="La patte d'un animal posée au creux d'une main ouverte"
+          shape="arch"
+          ratio="5 / 6"
+          position="50% 55%"
+          tint="soft"
+          sizes="(max-width: 860px) 14rem, 17rem"
+          widths={[280, 420, 560, 680]}
+        />
+      </div>
     </header>
 
     <ol class="timeline">
@@ -47,6 +61,18 @@ import { deroulement } from '../data/content';
 
   .der__head .btn {
     margin-top: 1rem;
+  }
+
+  .der__photo {
+    max-width: 17rem;
+    margin-top: 2.5rem;
+  }
+
+  /* Écran peu haut : la colonne collante dépasserait, on la laisse défiler. */
+  @media (max-height: 760px) {
+    .der__head {
+      position: static;
+    }
   }
 
   .timeline {
@@ -129,6 +155,11 @@ import { deroulement } from '../data/content';
 
     .der__head {
       position: static;
+    }
+
+    .der__photo {
+      max-width: 14rem;
+      margin-top: 2rem;
     }
   }
 
