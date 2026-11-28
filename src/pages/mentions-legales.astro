@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import MentionsLegales from '../components/MentionsLegales.astro';
+import { site } from '../data/content';
+---
+
+<Base
+  title={`Mentions légales · ${site.name}`}
+  description={`Mentions légales et politique de confidentialité du site ${site.name}.`}
+>
+  <MentionsLegales />
+</Base>

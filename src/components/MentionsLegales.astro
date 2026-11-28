@@ -1,67 +1,202 @@
 ---
-import { site } from '../data/content';
+import { legal, site } from '../data/content';
+
+/** Valeur pas encore fournie : affichée comme repère visible, à remplacer avant la mise en ligne définitive. */
+const TODO = 'à compléter';
+const show = (value: string | null) => value ?? TODO;
+const editeurNom = legal.editeur.nom ? `${legal.editeur.nom} (EI)` : null;
 ---
 
-<section class="legal" id="mentions-legales" aria-labelledby="legal-title">
-  <div class="container">
-    <details>
-      <summary><h2 id="legal-title">Mentions légales</h2></summary>
-      <div class="legal__body">
-        <p>
-          <strong>Éditrice du site :</strong>
-          {site.owner}, {site.name}, {site.location}. SIRET : [à compléter]. Téléphone : {site.phone}.
-        </p>
-        <p><strong>Hébergement :</strong> [nom, adresse et téléphone de l'hébergeur à compléter].</p>
-        <p>
-          <strong>Données personnelles :</strong> les informations transmises via le formulaire de contact sont
-          utilisées uniquement pour répondre à votre demande et ne sont jamais cédées à des tiers. Vous pouvez
-          demander leur suppression à tout moment.
-        </p>
-        <p>
-          <strong>Avertissement :</strong> la communication animale ne remplace en aucun cas un avis vétérinaire, un
-          comportementaliste qualifié ou un éducateur.
-        </p>
-      </div>
-    </details>
+<section class="section legal" aria-labelledby="legal-title">
+  <div class="container legal__wrap">
+    <header class="legal__head">
+      <p class="eyebrow">Informations légales</p>
+      <h1 id="legal-title">Mentions légales et confidentialité</h1>
+      <p class="lead">Les informations sur l'éditrice du site, son hébergement et la façon dont vos données sont traitées.</p>
+    </header>
+
+    <article class="legal__block">
+      <h2>Éditrice du site</h2>
+      <dl class="legal__list">
+        <div><dt>Nom</dt><dd class:list={{ todo: !editeurNom }}>{show(editeurNom)}</dd></div>
+        <div><dt>Nom commercial</dt><dd>{site.name}</dd></div>
+        <div><dt>Statut</dt><dd>{legal.editeur.statut}</dd></div>
+        <div><dt>SIRET</dt><dd>{legal.editeur.siret}</dd></div>
+        <div><dt>Adresse</dt><dd class:list={{ todo: !legal.editeur.adresse }}>{show(legal.editeur.adresse)}</dd></div>
+        <div><dt>Email</dt><dd><a href={`mailto:${legal.editeur.email}`}>{legal.editeur.email}</a></dd></div>
+        <div><dt>Téléphone</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd></div>
+      </dl>
+    </article>
+
+    <article class="legal__block">
+      <h2>Directrice de la publication</h2>
+      <p class:list={{ todo: !legal.directeurPublication }}>{show(legal.directeurPublication)}</p>
+    </article>
+
+    <article class="legal__block">
+      <h2>Hébergement</h2>
+      {
+        legal.hebergeur ? (
+          <p>
+            {legal.hebergeur.nom}, {legal.hebergeur.adresse}. Téléphone : {legal.hebergeur.telephone}.
+          </p>
+        ) : (
+          <p class="todo">{TODO} : nom, adresse et téléphone de l'hébergeur</p>
+        )
+      }
+    </article>
+
+    <article class="legal__block">
+      <h2>Conception et réalisation</h2>
+      <p>
+        {legal.realisation.nom} —{' '}
+        <a href={legal.realisation.url} rel="noopener">{legal.realisation.url.replace(/^https?:\/\//, '')}</a>
+      </p>
+    </article>
+
+    <article class="legal__block">
+      <h2>Propriété intellectuelle</h2>
+      <p>
+        Les textes, photographies, le logo et l'ensemble des contenus de ce site sont la propriété de l'éditrice, sauf
+        mention contraire. Toute reproduction ou réutilisation, totale ou partielle, nécessite son accord écrit
+        préalable.
+      </p>
+    </article>
+
+    <article class="legal__block" id="donnees-personnelles">
+      <h2>Données personnelles</h2>
+      <p>
+        <strong>Responsable du traitement :</strong> l'éditrice du site, joignable à{' '}
+        <a href={`mailto:${legal.editeur.email}`}>{legal.editeur.email}</a>.
+      </p>
+      <p>
+        <strong>Données collectées :</strong> uniquement celles que vous saisissez dans le formulaire de la page
+        « Réserver » : nom et prénom, email, téléphone (facultatif), prestation choisie, prénom et espèce de votre
+        animal, bénéficiaire d'un bon cadeau le cas échéant, et votre message.
+      </p>
+      <p>
+        <strong>Pourquoi :</strong> répondre à votre demande et organiser la séance ou le bon cadeau. Ce traitement
+        repose sur votre demande, préalable à une éventuelle prestation.
+      </p>
+      <p>
+        <strong>Qui y a accès :</strong> l'éditrice uniquement. Le message est acheminé jusqu'à sa boîte mail par le
+        service d'envoi de formulaires Web3Forms. Vos données ne sont ni vendues ni cédées à des tiers.
+      </p>
+      <p>
+        <strong>Durée de conservation :</strong>
+        <span class:list={{ todo: !legal.conservation }}>{show(legal.conservation)}</span>
+      </p>
+      <p>
+        <strong>Vos droits :</strong> vous pouvez accéder à vos données, les faire rectifier ou effacer, vous opposer à
+        leur traitement ou en demander la limitation, en écrivant à{' '}
+        <a href={`mailto:${legal.editeur.email}`}>{legal.editeur.email}</a>. Si vous estimez, après l'avoir
+        contactée, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL
+        (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).
+      </p>
+    </article>
+
+    <article class="legal__block">
+      <h2>Cookies</h2>
+      <p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience ni de publicité.</p>
+    </article>
+
+    <article class="legal__block">
+      <h2>Médiation de la consommation</h2>
+      {
+        legal.mediateur ? (
+          <p>
+            En cas de litige, vous pouvez recourir gratuitement au médiateur de la consommation :{' '}
+            <a href={legal.mediateur.url} rel="noopener">{legal.mediateur.nom}</a>.
+          </p>
+        ) : (
+          <p class="todo">{TODO} : médiateur de la consommation</p>
+        )
+      }
+    </article>
+
+    <article class="legal__block legal__block--warning">
+      <h2>Avertissement</h2>
+      <p>
+        La communication animale ne remplace en aucun cas un avis vétérinaire, un comportementaliste qualifié ou un
+        éducateur lorsque l'animal présente un problème de santé ou de comportement.
+      </p>
+    </article>
   </div>
 </section>
 
 <style>
-  .legal {
-    padding-block: 0 3rem;
-    font-size: 0.92rem;
+  .legal__wrap {
+    max-width: 50rem;
+  }
+
+  .legal__head {
+    margin-bottom: 2.5rem;
+  }
+
+  .legal__head h1 {
+    font-size: clamp(2.2rem, 5vw, 3.25rem);
+  }
+
+  .legal__block {
+    padding: 1.75rem 0;
+    border-top: 1px solid rgb(31 77 58 / 0.15);
+    scroll-margin-top: 6rem;
+  }
+
+  .legal__block h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .legal__block p:last-child {
+    margin-bottom: 0;
+  }
+
+  .legal__list {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+  }
+
+  .legal__list div {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 1rem;
+  }
+
+  .legal__list dt {
+    font-weight: 700;
     color: var(--ink-soft);
   }
 
-  summary {
-    cursor: pointer;
-    list-style: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  summary::after {
-    content: '+';
-    font-size: 1.25rem;
-    color: var(--ochre);
-  }
-
-  details[open] summary::after {
-    content: '−';
-  }
-
-  summary h2 {
+  .legal__list dd {
     margin: 0;
-    font-size: 1.1rem;
+    overflow-wrap: anywhere;
   }
 
-  .legal__body {
-    max-width: 48rem;
-    padding-top: 1rem;
+  .legal__block--warning {
+    margin-top: 1rem;
+    padding: 1.5rem 1.75rem;
+    border: 1.5px solid var(--ochre);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  /* Information pas encore fournie : bien visible pour ne pas partir en ligne en l'état. */
+  .todo {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: 0.4rem;
+    background: var(--straw-soft);
+    color: var(--ochre-deep);
+    font-weight: 700;
+  }
+
+  @media (max-width: 560px) {
+    .legal__list div {
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin-bottom: 0.5rem;
+    }
   }
 </style>

@@ -222,3 +222,24 @@ export const reserver = {
     error: 'Oups, l’envoi n’a pas fonctionné. Vous pouvez réessayer ou m’appeler directement.',
   },
 };
+
+/**
+ * Mentions légales. Une valeur à null s'affiche « à compléter » sur la page :
+ * elle doit être fournie par la cliente avant la mise en ligne définitive.
+ */
+export const legal = {
+  editeur: {
+    /** Nom légal de l'entrepreneuse individuelle : à confirmer par la cliente. */
+    nom: null as string | null,
+    statut: 'Entrepreneur individuel (micro-entreprise)',
+    siret: '132 175 100 00016',
+    adresse: null as string | null,
+    email: 'delest.manon@yahoo.fr',
+  },
+  directeurPublication: null as string | null,
+  hebergeur: null as { nom: string; adresse: string; telephone: string } | null,
+  realisation: { nom: 'Célian MARTIN — MCWEBFreelance', url: 'https://martin-celian.fr' },
+  /** Durée de conservation des demandes reçues par le formulaire. */
+  conservation: null as string | null,
+  mediateur: null as { nom: string; url: string } | null,
+};

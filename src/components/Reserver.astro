@@ -108,6 +108,10 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
           <button type="submit" class="btn btn--primary" data-submit>Envoyer ma demande</button>
           <p class="form__status" role="status" aria-live="polite" data-status></p>
         </div>
+        <p class="form__rgpd">
+          Vos informations servent uniquement à répondre à votre demande et ne sont jamais cédées.
+          <a href="/mentions-legales#donnees-personnelles">En savoir plus sur vos données</a>
+        </p>
       </form>
     </div>
   </div>
@@ -361,6 +365,12 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
   .form__footer .btn[disabled] {
     opacity: 0.6;
     cursor: progress;
+  }
+
+  .form__rgpd {
+    margin: 1.25rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
   }
 
   .form__status {
