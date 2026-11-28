@@ -1,7 +1,7 @@
 ---
 import PhotoShape from './PhotoShape.astro';
 import Leaf from './Leaf.astro';
-import lama from '../assets/lien-lama.jpg';
+import deuxChats from '../assets/deux-chats.jpg';
 import { communication } from '../data/content';
 ---
 
@@ -16,13 +16,13 @@ import { communication } from '../data/content';
       <h2 id="ca-title">{communication.title}</h2>
       <div class="ca__photo">
         <PhotoShape
-          src={lama}
-          alt="Une jeune femme, les yeux fermés, nez contre le museau d'un lama qui vient à sa rencontre"
-          shape="arch"
-          ratio="4 / 5"
-          position="50% 45%"
-          tint="soft"
-          sizes="(max-width: 860px) 16rem, 21rem"
+          src={deuxChats}
+          alt="Deux chats endormis l'un contre l'autre dans un plaid, la tête de l'un posée tendrement sur celle de l'autre"
+          shape="fade"
+          ratio="1 / 1"
+          position="50% 48%"
+          sizes="(max-width: 860px) 18rem, 23rem"
+          widths={[360, 540, 720, 920]}
         />
         <Leaf class="ca__leaf" />
       </div>
@@ -49,9 +49,8 @@ import { communication } from '../data/content';
 
   .ca__photo {
     position: relative;
-    max-width: 21rem;
-    margin-top: 2rem;
-    margin-right: 0.8rem;
+    max-width: 23rem;
+    margin-top: 1rem;
   }
 
   .ca__leaf {
@@ -112,9 +111,9 @@ import { communication } from '../data/content';
     }
 
     .ca__photo {
-      max-width: 16rem;
-      margin-top: 1.5rem;
-      margin-bottom: 1.5rem;
+      max-width: 18rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
     }
   }
 </style>

@@ -1,4 +1,6 @@
 ---
+import PhotoShape from './PhotoShape.astro';
+import primate from '../assets/main-primate.jpg';
 import { engagement } from '../data/content';
 ---
 
@@ -7,6 +9,18 @@ import { engagement } from '../data/content';
     <header class="eng__head reveal">
       <p class="eyebrow">{engagement.eyebrow}</p>
       <h2 id="engagement-title">{engagement.title}</h2>
+      <div class="eng__photo">
+        <PhotoShape
+          src={primate}
+          alt="La main d'un primate posée au creux d'une main humaine, en noir et blanc"
+          shape="blob"
+          ratio="1 / 1"
+          position="50% 55%"
+          tint="soft"
+          sizes="(max-width: 860px) 15rem, 17rem"
+          widths={[300, 460, 640]}
+        />
+      </div>
     </header>
 
     <div class="eng__text reveal">
@@ -28,6 +42,15 @@ import { engagement } from '../data/content';
     display: grid;
     grid-template-columns: 1fr 1.3fr;
     gap: 1.5rem clamp(2rem, 6vw, 5rem);
+  }
+
+  .eng__photo {
+    max-width: 17rem;
+    margin-top: 2rem;
+  }
+
+  .eng__text {
+    align-self: center;
   }
 
   .eng__text p:last-child {
@@ -92,6 +115,11 @@ import { engagement } from '../data/content';
   @media (max-width: 860px) {
     .eng {
       grid-template-columns: 1fr;
+    }
+
+    .eng__photo {
+      max-width: 15rem;
+      margin-top: 1.5rem;
     }
   }
 </style>

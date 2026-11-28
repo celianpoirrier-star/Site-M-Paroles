@@ -3,6 +3,10 @@ import { Image } from 'astro:assets';
 import manon from '../assets/manon.jpg';
 import elephant from '../assets/elephant.jpg';
 import Leaf from './Leaf.astro';
+import PhotoShape from './PhotoShape.astro';
+import girafe from '../assets/girafe.jpg';
+import rhino from '../assets/regard-rhinoceros.jpg';
+import dromadaire from '../assets/lien-dromadaire.jpg';
 import { quiSuisJe, site } from '../data/content';
 ---
 
@@ -20,6 +24,41 @@ import { quiSuisJe, site } from '../data/content';
               class="qsj__photo"
             />
           </div>
+          <PhotoShape
+            src={girafe}
+            alt="Une main tendue caresse le museau d'une girafe, en noir et blanc"
+            shape="circle"
+            ratio="1 / 1"
+            position="50% 45%"
+            tint="soft"
+            sizes="(max-width: 860px) 5.5rem, 7.5rem"
+            widths={[180, 300]}
+            class="qsj__sat qsj__sat--girafe"
+          />
+          <PhotoShape
+            src={rhino}
+            alt="Une main posée contre la joue d'un rhinocéros, tout près de son œil, en noir et blanc"
+            shape="circle"
+            ratio="1 / 1"
+            position="70% 75%"
+            zoom={1.25}
+            tint="soft"
+            sizes="(max-width: 860px) 6rem, 8.5rem"
+            widths={[200, 340]}
+            class="qsj__sat qsj__sat--rhino"
+          />
+          <PhotoShape
+            src={dromadaire}
+            alt="Un jeune dromadaire pose son museau contre le visage d'une femme aux yeux fermés, en noir et blanc"
+            shape="circle"
+            ratio="1 / 1"
+            position="62% 48%"
+            zoom={1.45}
+            tint="soft"
+            sizes="(max-width: 860px) 5.25rem, 7rem"
+            widths={[180, 280]}
+            class="qsj__sat qsj__sat--dromadaire"
+          />
         </div>
         <Leaf class="qsj__leaf" />
         <dl class="qsj__facts">
@@ -95,6 +134,31 @@ import { quiSuisJe, site } from '../data/content';
 
   .qsj__frame {
     position: relative;
+    margin-inline: 2.5rem;
+  }
+
+  /* Mosaïque : trois bulles autour du portrait */
+  .qsj__frame :global(.qsj__sat) {
+    position: absolute;
+    z-index: 2;
+  }
+
+  .qsj__frame :global(.qsj__sat--girafe) {
+    width: 7.5rem;
+    top: -1.25rem;
+    left: -2.75rem;
+  }
+
+  .qsj__frame :global(.qsj__sat--rhino) {
+    width: 8.5rem;
+    top: 32%;
+    right: -3rem;
+  }
+
+  .qsj__frame :global(.qsj__sat--dromadaire) {
+    width: 7rem;
+    top: 58%;
+    left: -3rem;
   }
 
   .qsj__frame::before {
@@ -315,6 +379,32 @@ import { quiSuisJe, site } from '../data/content';
 
     .qsj__visual {
       max-width: 24rem;
+    }
+
+    .qsj__frame {
+      margin-inline: 2rem;
+    }
+
+    .qsj__leaf {
+      width: 4rem;
+      top: -1rem;
+      right: 0.5rem;
+    }
+
+    .qsj__frame :global(.qsj__sat--girafe) {
+      width: 5.5rem;
+      top: -1rem;
+      left: -2rem;
+    }
+
+    .qsj__frame :global(.qsj__sat--rhino) {
+      width: 6rem;
+      right: -2rem;
+    }
+
+    .qsj__frame :global(.qsj__sat--dromadaire) {
+      width: 5.25rem;
+      left: -2rem;
     }
   }
 </style>

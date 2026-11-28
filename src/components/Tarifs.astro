@@ -1,31 +1,13 @@
 ---
-import PhotoShape from './PhotoShape.astro';
-import Leaf from './Leaf.astro';
-import rhino from '../assets/regard-rhinoceros.jpg';
 import { tarifs } from '../data/content';
 ---
 
 <section class="section section--forest" id="tarifs" aria-labelledby="tarifs-title">
   <div class="container">
-    <div class="tarifs__top">
-      <header class="tarifs__head reveal">
-        <p class="eyebrow">{tarifs.eyebrow}</p>
-        <h2 id="tarifs-title">{tarifs.title}</h2>
-      </header>
-      <div class="tarifs__photo reveal">
-        <PhotoShape
-          src={rhino}
-          alt="Gros plan en noir et blanc : une main posée contre la joue d'un rhinocéros, tout près de son œil"
-          shape="blob"
-          ratio="3 / 2"
-          position="60% 72%"
-          tint="strong"
-          sizes="(max-width: 860px) 18rem, 24rem"
-          widths={[360, 560, 768, 960]}
-        />
-        <Leaf class="tarifs__leaf" />
-      </div>
-    </div>
+    <header class="tarifs__head reveal">
+      <p class="eyebrow">{tarifs.eyebrow}</p>
+      <h2 id="tarifs-title">{tarifs.title}</h2>
+    </header>
 
     <ul class="tarifs__grid">
       {
@@ -51,30 +33,9 @@ import { tarifs } from '../data/content';
 </section>
 
 <style>
-  .tarifs__top {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: clamp(2rem, 6vw, 5rem);
-    align-items: center;
-    margin-bottom: 3.5rem;
-  }
-
   .tarifs__head {
     max-width: 44rem;
-  }
-
-  .tarifs__photo {
-    position: relative;
-    width: 24rem;
-  }
-
-  .tarifs__leaf {
-    position: absolute;
-    width: 4rem;
-    bottom: -1rem;
-    left: -1.25rem;
-    color: var(--sage);
-    transform: rotate(-30deg);
+    margin-bottom: 3rem;
   }
 
   .tarifs__grid {
@@ -194,18 +155,6 @@ import { tarifs } from '../data/content';
 
     .offer h3 {
       min-height: 0;
-    }
-  }
-
-  @media (max-width: 860px) {
-    .tarifs__top {
-      grid-template-columns: 1fr;
-      gap: 1.75rem;
-    }
-
-    .tarifs__photo {
-      width: min(18rem, 100%);
-      margin-left: 1rem;
     }
   }
 </style>

@@ -1,7 +1,8 @@
 ---
 import PhotoShape from './PhotoShape.astro';
-import patte from '../assets/main-patte.jpg';
-import { deroulement } from '../data/content';
+import chienne from '../assets/chienne-manon.jpg';
+import chat from '../assets/calin-chat.jpg';
+import { deroulement, site } from '../data/content';
 ---
 
 <section class="section" id="deroulement" aria-labelledby="deroulement-title">
@@ -10,16 +11,26 @@ import { deroulement } from '../data/content';
       <p class="eyebrow">{deroulement.eyebrow}</p>
       <h2 id="deroulement-title">{deroulement.title}</h2>
       <a href="/reserver" class="btn btn--primary">Réserver une séance</a>
-      <div class="der__photo">
+      <div class="der__duo">
         <PhotoShape
-          src={patte}
-          alt="La patte d'un animal posée au creux d'une main ouverte"
-          shape="arch"
-          ratio="5 / 6"
-          position="50% 55%"
-          tint="soft"
-          sizes="(max-width: 860px) 14rem, 17rem"
-          widths={[280, 420, 560, 680]}
+          src={chienne}
+          alt={`${site.owner} joue contre joue avec sa chienne, en plein air`}
+          shape="circle"
+          ratio="1 / 1"
+          position="60% 82%"
+          sizes="(max-width: 860px) 11rem, 12.5rem"
+          widths={[240, 360, 500]}
+          class="der__bulle der__bulle--a"
+        />
+        <PhotoShape
+          src={chat}
+          alt={`${site.owner}, les yeux fermés, pose un baiser sur la tête de son chat`}
+          shape="circle"
+          ratio="1 / 1"
+          position="50% 50%"
+          sizes="(max-width: 860px) 9.25rem, 10.5rem"
+          widths={[200, 320, 420]}
+          class="der__bulle der__bulle--b"
         />
       </div>
     </header>
@@ -63,9 +74,60 @@ import { deroulement } from '../data/content';
     margin-top: 1rem;
   }
 
-  .der__photo {
-    max-width: 17rem;
+  /* Deux bulles qui se chevauchent ; l'anneau ocre de la première passe
+     par-dessus la seconde pour donner l'effet d'anneaux entremêlés. */
+  .der__duo {
+    --a: 12.5rem;
+    --b: 10.5rem;
+    position: relative;
+    width: 18rem;
+    height: 19rem;
     margin-top: 2.5rem;
+  }
+
+  .der__duo::before,
+  .der__duo::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid var(--ochre);
+    pointer-events: none;
+  }
+
+  .der__duo::before {
+    width: calc(var(--a) + 1rem);
+    aspect-ratio: 1;
+    top: -0.5rem;
+    left: -0.5rem;
+    z-index: 3;
+    opacity: 0.8;
+  }
+
+  .der__duo::after {
+    width: calc(var(--b) + 1rem);
+    aspect-ratio: 1;
+    right: -0.5rem;
+    bottom: -0.5rem;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  .der__duo :global(.der__bulle) {
+    position: absolute;
+  }
+
+  .der__duo :global(.der__bulle--a) {
+    width: var(--a);
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+
+  .der__duo :global(.der__bulle--b) {
+    width: var(--b);
+    right: 0;
+    bottom: 0;
+    z-index: 2;
   }
 
   /* Écran peu haut : la colonne collante dépasserait, on la laisse défiler. */
@@ -157,9 +219,12 @@ import { deroulement } from '../data/content';
       position: static;
     }
 
-    .der__photo {
-      max-width: 14rem;
-      margin-top: 2rem;
+    .der__duo {
+      --a: 11rem;
+      --b: 9.25rem;
+      width: 16rem;
+      height: 16.75rem;
+      margin: 2rem 0 0 0.5rem;
     }
   }
 
